@@ -99,13 +99,13 @@ const win = pageWindow(D);
   });
 }
 
-// 1) Admin "add position" expiration dropdown (#apExp, "Mon D" labels)
+// 1) Admin "add position" expiration dropdown (#apExp, "Mon D, YYYY" values)
 extractAll('_populateExpDropdown').forEach((src, i) => {
   const store = {};
   const doc = { getElementById: () => stub(store) };
   new Function('document', 'Date', 'window', src + '; return _populateExpDropdown;')(doc, D, win)();
   check(`admin add-position _populateExpDropdown #${i + 1}`, optionValues(store.html),
-    ['Dec 4', 'Dec 11', 'Dec 18', 'Dec 24', 'Dec 31', 'Jan 8'], ['Dec 25', 'Jan 1']);
+    ['Dec 4, 2026', 'Dec 11, 2026', 'Dec 18, 2026', 'Dec 24, 2026', 'Dec 31, 2026', 'Jan 8, 2027'], ['Dec 25, 2026', 'Jan 1, 2027']);
 });
 
 // 2) Admin roll dialog (M/D/YYYY values, weeklies + monthlies to 24 months)

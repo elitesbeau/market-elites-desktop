@@ -432,8 +432,8 @@ function _populateExpDropdown(){
   var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var d=new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));
   var o='<option value="">Select<\/option>';
-  for(var i=0;i<12;i++){
-    /*__holiday_expiry_v1__*/var _hx=(typeof window!="undefined"&&window.thetaAdjustExpiry?window.thetaAdjustExpiry(d):d);var l=m[_hx.getMonth()]+" "+_hx.getDate();
+  /* __signal_exp_range_v1__ a full year of weeklies; the year is part of the value so de() never has to guess it */for(var i=0;i<53;i++){
+    /*__holiday_expiry_v1__*/var _hx=(typeof window!="undefined"&&window.thetaAdjustExpiry?window.thetaAdjustExpiry(d):d);var l=m[_hx.getMonth()]+" "+_hx.getDate()+", "+_hx.getFullYear();
     o+='<option value="'+l+'"'+((c===l)?' selected':'')+'>'+l+'<\/option>';
     d.setDate(d.getDate()+7)
   }
@@ -3472,8 +3472,8 @@ function _populateExpDropdown(){
   var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var d=new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));
   var o='<option value="">Select<\/option>';
-  for(var i=0;i<12;i++){
-    /*__holiday_expiry_v1__*/var _hx=(typeof window!="undefined"&&window.thetaAdjustExpiry?window.thetaAdjustExpiry(d):d);var l=m[_hx.getMonth()]+" "+_hx.getDate();
+  /* __signal_exp_range_v1__ a full year of weeklies; the year is part of the value so de() never has to guess it */for(var i=0;i<53;i++){
+    /*__holiday_expiry_v1__*/var _hx=(typeof window!="undefined"&&window.thetaAdjustExpiry?window.thetaAdjustExpiry(d):d);var l=m[_hx.getMonth()]+" "+_hx.getDate()+", "+_hx.getFullYear();
     o+='<option value="'+l+'"'+((c===l)?' selected':'')+'>'+l+'<\/option>';
     d.setDate(d.getDate()+7)
   }
